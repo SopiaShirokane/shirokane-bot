@@ -66,8 +66,8 @@ async def cmd(ctx):
     embed.add_field(name="discord/d (name)", inline=False, value="Hiển thị thông tin về tài khoản discord của mỗi thành viên (Ví dụ: s!discord Shoka)")
     embed.add_field(name="birthday/bd (name)", inline=False, value="Hiển thị sinh nhật của mỗi thành viên (Ví dụ: s!birthday Shoka)")
     embed.add_field(name='apply/a "{osu_username}" {account_link} "{reason}"', inline=False, value="Gửi đơn xin gia nhập vào gia đình nhà Shirokane (LƯU Ý: Vui lòng không dùng lệnh này nếu bạn không thực sự có ý định tham gia)")
-    embed.add_field(name="join/j", inline=False, value="Vào Voice Chat mà bạn đang ở trong đó và chơi soundboard ngẫu nhiên mỗi 5-10 phút")
-    embed.add_field(name="leave/l", inline=False, value="Rời khỏi Voice Chat hiện tại")
+    embed.add_field(name="join/j", inline=False, value="Joins the channel you are in and play a random soundboard every 5-10 minutes")
+    embed.add_field(name="leave/l", inline=False, value="Leave the current channel")
     embed.add_field(name="about", inline=False, value="Hiển thị thông tin giới thiệu về bot")
     embed.add_field(name="Lưu ý nhỏ", inline=False, value="Nếu hậu tố (name) bị bỏ trống, lệnh sẽ hiển thị thông tin của tất cả các thành viên (Ví dụ: s!discord) và vui lòng KHÔNG spam lệnh vì bot bị giới hạn 60 request/phút. Nếu bot gặp lỗi hoặc muốn góp ý tính năng, hãy nhắn tin riêng (DM) cho <@891082078383382548>")
     embed.set_image(url=fileData["cover_url"])
@@ -182,7 +182,7 @@ async def leaderboard(ctx, gamemode):
 
 @bot.command(name="member", aliases=["m"])
 async def member(ctx, username):
-    validNames = ["Shoka", "Ahiru", "Ayoko", "Fuyu", "Huna", "Izuna", "Kuru", "Mita", "Mofu", "Shizu", "Sopia", "Sora", "Yuuki"]
+    validNames = ["Shoka", "Ahiru", "Ayoko", "Fuyu", "Huna", "Izuna", "Kuru", "Mita", "Mofu", "Shizu", "Sopia", "Sora", "Yuuki", "Hanae"]
     if username not in validNames:
         await ctx.send(f"Invalid name, perhaps that person isn't in the family?")
         return
@@ -211,11 +211,11 @@ async def member(ctx, username):
 @bot.command(name="discord", aliases=["d"])
 async def dc(ctx, *name):
     author = ctx.author
-    dcID = [993465312500527144, 874515432298659850, 1093105047996465233, 891082078383382548, 1053613020338728961, 944864649407528972, 1034103806536978453, 904895148700348437, 943810069051609200, 392482017712930836, 977761484354490388, 652844542881693710, 937726510796779560]
-    osuUsername = ["Shizu Shirokane", "Fuyu Shirokane", "Shoka Shirokane", "Sopia Shirokane", "Yuuki Shirokane", "Mofu Shirokane", "Mita Shirokane", "Ayoko Shirokane", "Ahiru Shirokane", "Huna Shirokane", "Izuna Shirokane", "Kuru Shirokane", "Sora Shirokane"]
+    dcID = [993465312500527144, 874515432298659850, 1093105047996465233, 891082078383382548, 1053613020338728961, 944864649407528972, 1034103806536978453, 904895148700348437, 943810069051609200, 392482017712930836, 977761484354490388, 652844542881693710, 937726510796779560, 1162730890003218482]
+    osuUsername = ["Shizu Shirokane", "Fuyu Shirokane", "Shoka Shirokane", "Sopia Shirokane", "Yuuki Shirokane", "Mofu Shirokane", "Mita Shirokane", "Ayoko Shirokane", "Ahiru Shirokane", "Huna Shirokane", "Izuna Shirokane", "Kuru Shirokane", "Sora Shirokane", "Hanae Shirokane"]
     embed = discord.Embed(title="SF discord", color=0xff00ff)
     embed.set_footer(text=f"Requested by {author.name}", icon_url=author.display_avatar.url)
-    validNames = ["Shoka", "Ahiru", "Ayoko", "Fuyu", "Huna", "Izuna", "Kuru", "Mita", "Mofu", "Shizu", "Sopia", "Sora", "Yuuki", "Izumi"]
+    validNames = ["Shoka", "Ahiru", "Ayoko", "Fuyu", "Huna", "Izuna", "Kuru", "Mita", "Mofu", "Shizu", "Sopia", "Sora", "Yuuki", "Hanae"]
     if len(name) != 1 or name[0] not in validNames:
         for i in range(len(osuUsername)): embed.add_field(name=osuUsername[i], inline=False, value=f"<@{dcID[i]}>")
         await ctx.send(embed=embed)
@@ -227,9 +227,9 @@ async def dc(ctx, *name):
 @bot.command(name="birthday", aliases=["bd"])
 async def birthday(ctx, *name):
     author = ctx.author
-    birthdays = ["20/09", "22/12", "16/02", "13/12", "08/05", "21/07", "18/03", "04/03", "02/04", "12/03", "02/08", "27/04", "21/01"]
-    osuUsername = ["Shizu Shirokane", "Fuyu Shirokane", "Shoka Shirokane", "Sopia Shirokane", "Yuuki Shirokane", "Mofu Shirokane", "Mita Shirokane", "Ayoko Shirokane", "Ahiru Shirokane", "Huna Shirokane", "Izuna Shirokane", "Kuru Shirokane", "Sora Shirokane"]
-    validNames = ["Shoka", "Ahiru", "Ayoko", "Fuyu", "Huna", "Izuna", "Kuru", "Mita", "Mofu", "Shizu", "Sopia", "Sora", "Yuuki"]
+    birthdays = ["20/09", "22/12", "16/02", "13/12", "08/05", "21/07", "18/03", "04/03", "02/04", "12/03", "02/08", "27/04", "21/01", "30/06"]
+    osuUsername = ["Shizu Shirokane", "Fuyu Shirokane", "Shoka Shirokane", "Sopia Shirokane", "Yuuki Shirokane", "Mofu Shirokane", "Mita Shirokane", "Ayoko Shirokane", "Ahiru Shirokane", "Huna Shirokane", "Izuna Shirokane", "Kuru Shirokane", "Sora Shirokane", "Hanae Shirokane"]
+    validNames = ["Shoka", "Ahiru", "Ayoko", "Fuyu", "Huna", "Izuna", "Kuru", "Mita", "Mofu", "Shizu", "Sopia", "Sora", "Yuuki", "Hanae"]
     if len(name) != 1 or name[0] not in validNames:
         embed = discord.Embed(title="SF birthday", color=0xff00ff)
         embed.set_footer(text=f"Requested by {author.name}", icon_url=author.display_avatar.url)
@@ -337,7 +337,7 @@ async def on_message(message):
         channel = message.channel
         await channel.send("Hello?")
 
-    names = ["Shoka", "Ahiru", "Ayoko", "Fuyu", "Huna", "Izuna", "Kuru", "Mita", "Mofu", "Shizu", "Sopia", "Sora", "Yuuki", "shoka", "ahiru", "ayoko", "fuyu", "huna", "izuna", "kuru", "mita", "mofu", "shizu", "sopia", "sora", "yuuki"]
+    names = ["Shoka", "Ahiru", "Ayoko", "Fuyu", "Huna", "Izuna", "Kuru", "Mita", "Mofu", "Shizu", "Sopia", "Sora", "Yuuki", "Hanae", "shoka", "ahiru", "ayoko", "fuyu", "huna", "izuna", "kuru", "mita", "mofu", "shizu", "sopia", "sora", "yuuki", "hanae"]
     content = message.content.strip()
     if any(content.startswith(name) for name in names):
         await message.reply("bel")
