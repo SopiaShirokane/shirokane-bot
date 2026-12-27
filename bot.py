@@ -227,7 +227,7 @@ async def dc(ctx, *name):
 @bot.command(name="birthday", aliases=["bd"])
 async def birthday(ctx, *name):
     author = ctx.author
-    birthdays = ["20/09", "22/12", "16/02", "13/12", "08/05", "21/07", "18/03", "04/03", "02/04", "12/03", "02/08", "27/04", "21/01", "30/06"]
+    birthdays = ["20/09", "22/12", "16/02", "13/12", "08/05", "21/07", "18/03", "04/03", "02/04", "12/03", "02/08", "27/04", "21/01", "31/05"]
     osuUsername = ["Shizu Shirokane", "Fuyu Shirokane", "Shoka Shirokane", "Sopia Shirokane", "Yuuki Shirokane", "Mofu Shirokane", "Mita Shirokane", "Ayoko Shirokane", "Ahiru Shirokane", "Huna Shirokane", "Izuna Shirokane", "Kuru Shirokane", "Sora Shirokane", "Hanae Shirokane"]
     validNames = ["Shoka", "Ahiru", "Ayoko", "Fuyu", "Huna", "Izuna", "Kuru", "Mita", "Mofu", "Shizu", "Sopia", "Sora", "Yuuki", "Hanae"]
     if len(name) != 1 or name[0] not in validNames:
